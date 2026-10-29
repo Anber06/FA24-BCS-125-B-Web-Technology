@@ -1,3 +1,7 @@
+:root {
+  --accent: hsl(175, 70%, 45%);
+}
+
 /* ---------- General ---------- */
 body {
   font-family: Poppins, Arial, sans-serif;
@@ -23,6 +27,8 @@ a {
 
 /* ---------- Header ---------- */
 header {
+  position: relative;
+  z-index: 1000;
   border-bottom: 1px solid #eee;
   padding: 15px 5%;
 }
@@ -61,6 +67,107 @@ header {
 }
 .nav-link:hover {
   text-decoration: underline;
+}
+
+/* ---------- Mega menu (Task 1) ---------- */
+.navbar.has-mega {
+  position: static;      /* panel is measured from the header, so it is full width */
+  overflow: visible;     /* otherwise the panel would be cut off */
+}
+.has-mega .navbar-nav {
+  --bs-nav-link-padding-x: 12px;
+}
+.menu-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.hamburger {
+  display: none;
+}
+.mega {
+  position: static;
+}
+.mega-panel {
+  display: none;
+  position: absolute;    /* does not push the page down */
+  left: 0;
+  right: 0;
+  top: 100%;
+  padding: 25px 5%;
+  background: white;
+  border-bottom: 3px solid var(--accent);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  grid-template-columns: repeat(4, 1fr);   /* K = 4 columns */
+  gap: 20px;
+}
+/* invisible bridge: pointer can travel from the menu item to the panel */
+.mega-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -40px;
+  height: 40px;
+}
+.mega-panel h6 {
+  color: var(--accent);
+}
+.mega-panel ul,
+.mega-mobile ul {
+  list-style: none;
+  padding: 0;
+}
+.mega-panel a:hover,
+.mega-mobile a:hover {
+  text-decoration: underline;
+}
+.mega-mobile summary {
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+/* BP = 600 + 25 = 625px and wider */
+@media (min-width: 625px) {
+  .has-mega .navbar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .mega-mobile {
+    display: none;
+  }
+  .mega:hover .mega-panel,
+  .mega:focus-within .mega-panel {
+    display: grid;
+  }
+}
+
+/* below BP: hamburger + accordion */
+@media (max-width: 624px) {
+  .hamburger {
+    display: block;
+    margin-left: auto;
+    padding: 4px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .has-mega .navbar-nav {
+    display: none;
+    width: 100%;
+  }
+  .menu-toggle:checked ~ .navbar-nav {
+    display: flex;
+  }
+  .mega > .nav-link,
+  .mega-panel {
+    display: none;
+  }
+  .mega-mobile {
+    padding: 0 12px;
+  }
 }
 
 /* ---------- Banner ---------- */
@@ -224,4 +331,130 @@ footer p {
   .products h2 {
     font-size: 30px;
   }
+}
+
+/* ---------- Checkout (Task 2) ---------- */
+.checkout {
+  padding: 20px 5% 0;
+}
+.fieldsets {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+fieldset {
+  display: grid;
+  grid-template-columns: 1fr;       /* below BP: label above input */
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+  padding: 12px 16px 16px;
+  border: 1px solid #ccc;
+}
+legend {
+  float: none;
+  width: auto;
+  margin-bottom: 0;
+  padding: 0 8px;
+  font-size: 18px;
+}
+fieldset label {
+  font-size: 14px;
+}
+fieldset input,
+fieldset select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #ccc;
+}
+.msg {
+  display: none;
+  color: red;
+  font-size: 13px;
+}
+/* only after the user has touched the field */
+fieldset input:user-invalid,
+fieldset select:user-invalid {
+  border-color: red;
+  box-shadow: 0 0 0 1px red;
+}
+fieldset input:user-invalid + .msg,
+fieldset select:user-invalid + .msg {
+  display: block;
+}
+.checkout-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 16px;
+}
+
+/* BP = 625px and wider: side by side, labels in a left column */
+@media (min-width: 625px) {
+  .fieldsets {
+    grid-template-columns: 1fr 1fr;
+  }
+  fieldset {
+    grid-template-columns: 100px 1fr;
+    gap: 8px 10px;
+  }
+  fieldset label {
+    align-self: center;
+  }
+  .msg {
+    grid-column: 2;
+  }
+}
+
+/* ---------- Cart badge and mini cart (Task 3) ---------- */
+.icons {
+  position: relative;
+}
+#cart-link {
+  position: relative;
+}
+#badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: white;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.mini-cart {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 280px;
+  margin-top: 10px;
+  padding: 15px;
+  background: white;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  z-index: 1100;
+}
+.mini-cart ul {
+  list-style: none;
+  padding: 0;
+}
+.mini-cart li {
+  margin-bottom: 8px;
+}
+.mini-cart button {
+  margin-left: 6px;
+  font-size: 12px;
+}
+.mini-cart a {
+  text-decoration: underline;
+}
+.product button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

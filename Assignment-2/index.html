@@ -19,11 +19,22 @@
       <div class="icons">
         <img src="images/search.png" alt="Search">
         <img src="images/user.png" alt="Log in" class="user-icon">
-        <img src="images/cart.png" alt="Cart">
+        <a href="checkout.html" id="cart-link">
+          <img src="images/cart.png" alt="Cart">
+          <span id="badge">0</span>
+        </a>
+        <div id="mini-cart" class="mini-cart" hidden>
+          <ul id="cart-list"></ul>
+          <p>Total: Rs.<span id="cart-total">0</span></p>
+          <a href="checkout.html">Checkout</a>
+        </div>
       </div>
     </div>
 
-    <nav class="navbar navbar-expand">
+    <nav class="navbar has-mega">
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="hamburger">&#9776;</label>
+
       <ul class="navbar-nav">
         <li class="nav-item"><a class="nav-link" href="#">SHOP ALL</a></li>
         <li class="nav-item"><a class="nav-link" href="#">SKIN BRIGHTENING</a></li>
@@ -35,18 +46,102 @@
         <li class="nav-item"><a class="nav-link" href="#">EYE CARE</a></li>
         <li class="nav-item"><a class="nav-link" href="#">BUNDLES</a></li>
         <li class="nav-item"><a class="nav-link" href="#">ABOUT US</a></li>
+
+        <li class="nav-item mega">
+          <a class="nav-link" href="#">SHOP BY CATEGORY</a>
+
+          <!-- BP and wider: panel -->
+          <div class="mega-panel">
+            <div>
+              <h6>Face Care</h6>
+              <ul>
+                <li><a href="#">Cleansers</a></li>
+                <li><a href="#">Moisturizers</a></li>
+                <li><a href="#">Sunscreen</a></li>
+                <li><a href="#">Face Masks</a></li>
+              </ul>
+            </div>
+            <div>
+              <h6>Serums</h6>
+              <ul>
+                <li><a href="#">Vitamin C</a></li>
+                <li><a href="#">Niacinamide</a></li>
+                <li><a href="#">Hyaluronic Acid</a></li>
+                <li><a href="#">Retinol</a></li>
+              </ul>
+            </div>
+            <div>
+              <h6>Skin Concern</h6>
+              <ul>
+                <li><a href="#">Brightening</a></li>
+                <li><a href="#">Acne</a></li>
+                <li><a href="#">Anti-Aging</a></li>
+                <li><a href="#">Sensitive Skin</a></li>
+              </ul>
+            </div>
+            <div>
+              <h6>Body &amp; More</h6>
+              <ul>
+                <li><a href="#">Body Wash</a></li>
+                <li><a href="#">Eye Cream</a></li>
+                <li><a href="#">Lip Care</a></li>
+                <li><a href="#">Bundles</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- below BP: accordion -->
+          <div class="mega-mobile">
+            <details>
+              <summary>Face Care</summary>
+              <ul>
+                <li><a href="#">Cleansers</a></li>
+                <li><a href="#">Moisturizers</a></li>
+                <li><a href="#">Sunscreen</a></li>
+                <li><a href="#">Face Masks</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Serums</summary>
+              <ul>
+                <li><a href="#">Vitamin C</a></li>
+                <li><a href="#">Niacinamide</a></li>
+                <li><a href="#">Hyaluronic Acid</a></li>
+                <li><a href="#">Retinol</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Skin Concern</summary>
+              <ul>
+                <li><a href="#">Brightening</a></li>
+                <li><a href="#">Acne</a></li>
+                <li><a href="#">Anti-Aging</a></li>
+                <li><a href="#">Sensitive Skin</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Body &amp; More</summary>
+              <ul>
+                <li><a href="#">Body Wash</a></li>
+                <li><a href="#">Eye Cream</a></li>
+                <li><a href="#">Lip Care</a></li>
+                <li><a href="#">Bundles</a></li>
+              </ul>
+            </details>
+          </div>
+        </li>
       </ul>
     </nav>
   </header>
 
   <main>
     <!-- Banner -->
-    <img class="hero" src="images/hero-banner.png" alt="All-in-One Brightening Bundle"></a>
+    <img class="hero" src="images/hero-banner.png" alt="All-in-One Brightening Bundle">
 
-  <section class="products">
-    <div class="container">
-      <h2>Skin Brightening Range</h2>
-      <div class="row g-4">
+    <section class="products">
+      <div class="container">
+        <h2>Skin Brightening Range</h2>
+        <div class="row g-4">
         <div class="col-12 col-sm-6 col-lg-3">
           <div class="product">
             <a href="product.html">
@@ -54,7 +149,7 @@
               <h3>Glutathione Brightening Cream</h3>
               <p class="price">From Rs.1,950.00</p>
             </a>
-            <button>Choose options</button>
+            <button>Add to cart</button>
           </div>
         </div>
         <div class="col-12 col-sm-6 col-lg-3">
@@ -87,14 +182,14 @@
             <button>Add to cart</button>
           </div>
         </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="products acne">
-    <div class="container">
-      <h2>Acne Solution</h2>
-      <div class="row g-4">
+    <section class="products acne">
+      <div class="container">
+        <h2>Acne Solution</h2>
+        <div class="row g-4">
         <div class="col-12 col-sm-6 col-lg-3">
           <div class="product">
             <a href="product.html">
@@ -135,9 +230,9 @@
             <button>Add to cart</button>
           </div>
         </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -176,5 +271,6 @@
     </div>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
