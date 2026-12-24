@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+<main>
+  <img class="hero" src="/images/hero-banner.png" alt="All-in-One Brightening Bundle">
+  <section class="products">
+    <div class="container">
+      <h2>Shop All</h2>
+      <form class="filters" method="get" action="/">
+        <input type="search" name="q" value="<%= query.q %>" placeholder="Search products">
+        <select name="category">
+          <option value="">All categories</option>
+          <% categories.forEach(c => { %><option value="<%= c %>" <%= c === query.category ? 'selected' : '' %>><%= c %></option><% }) %>
+        </select>
+        <select name="sort">
+          <% [['newest','Newest'],['price_asc','Price: low to high'],['price_desc','Price: high to low']].forEach(([v,t]) => { %><option value="<%= v %>" <%= v === query.sort ? 'selected' : '' %>><%= t %></option><% }) %>
+        </select>
+        <button>Search</button>
+      </form>
+      <% if (storeEmpty) { %>
+        <p class="text-center">No products available</p>
+      <% } else if (total === 0) { %>
+        <p class="text-center">No products match your search</p>
+      <% } else { %>
+        <p>Showing <%= products.length %> of <%= total %> products</p>
+        <div class="row g-4">
+          <% products.forEach(p => { %>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="product">
+              <a href="/products/<%= p.id %>">
+                <img src="<%= p.image || '/images/logo.png' %>" alt="<%= p.name %>">
+                <h3><%= p.name %></h3>
+                <p class="price">Rs.<%= p.price.toFixed(2) %></p>
+              </a>
+              <% if (p.stock === 0) { %><span class="stock out">Out of stock</span>
+              <% } else if (p.stock < L) { %><span class="stock">Low stock</span><% } %>
+              <button data-id="<%= p.id %>" <%= p.stock === 0 ? 'disabled' : '' %>>Add to cart</button>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+        <nav class="pages">
+          <% if (page > 1) { %><a href="<%= link(page - 1) %>">Previous</a><% } %>
+          <% for (let i = 1; i <= pages; i++) { %><a href="<%= link(i) %>" class="<%= i === page ? 'current' : '' %>"><%= i %></a><% } %>
+          <% if (page < pages) { %><a href="<%= link(page + 1) %>">Next</a><% } %>
+        </nav>
+      <% } %>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer', { scripts: ["cart", "shop"] }) %>

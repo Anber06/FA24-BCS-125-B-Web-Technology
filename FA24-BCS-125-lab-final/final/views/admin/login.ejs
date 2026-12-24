@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<main class="container page">
+  <h2>Admin Login</h2>
+  <form class="checkout-form" method="post" action="/admin/login">
+    <% if (error) { %><p class="error-message"><%= error %></p><% } %>
+    <div class="field"><label for="password">Password</label><input type="password" id="password" name="password"></div>
+    <button class="buy-btn">Log in</button>
+  </form>
+</main>
+<%- include('../partials/footer', { scripts: ['cart'] }) %>

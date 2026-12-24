@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+  <main class="container page">
+    <h2>Checkout</h2>
+
+    <div id="checkout-content">
+      <form id="checkout-form" class="checkout-form" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" autocomplete="name">
+          <span id="name-error" class="error-message"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email">
+          <span id="email-error" class="error-message"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone (03XX-XXXXXXX)</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel">
+          <span id="phone-error" class="error-message"></span>
+        </div>
+
+        <div class="field">
+          <label for="address">Address</label>
+          <input type="text" id="address" name="address" autocomplete="street-address">
+          <span id="address-error" class="error-message"></span>
+        </div>
+
+        <button type="submit" class="buy-btn">Place Order</button>
+      </form>
+    </div>
+  </main>
+<%- include('partials/footer', { scripts: ["cart", "checkout"] }) %>

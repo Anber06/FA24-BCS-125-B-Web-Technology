@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<main class="container page">
+  <h2>Products</h2>
+  <p><a class="shop-link" href="/admin/products/new">Add new product</a></p>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+      <% products.forEach(p => { %>
+      <tr>
+        <td><%= p.name %></td><td><%= p.category %></td><td>Rs.<%= p.price.toFixed(2) %></td><td><%= p.stock %></td>
+        <td>
+          <a class="shop-link" href="/admin/products/<%= p.id %>/edit">Edit</a>
+          <form class="d-inline" method="post" action="/admin/products/<%= p.id %>/delete"><button class="remove-button">Delete</button></form>
+        </td>
+      </tr>
+      <% }) %>
+    </table>
+  </div>
+</main>
+<%- include('../partials/footer', { scripts: ['cart'] }) %>

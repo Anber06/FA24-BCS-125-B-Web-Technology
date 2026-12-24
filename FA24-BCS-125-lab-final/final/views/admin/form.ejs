@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<main class="container page">
+  <h2><%= heading %></h2>
+  <form class="checkout-form" method="post" action="<%= action %>" novalidate>
+    <% errors.forEach(e => { %><p class="error-message"><%= e %></p><% }) %>
+    <% ['name', 'price', 'stock', 'image', 'description', 'ingredients', 'howToUse'].forEach(f => { %>
+    <div class="field"><label for="<%= f %>"><%= f %></label><input id="<%= f %>" name="<%= f %>" value="<%= values[f] %>"></div>
+    <% }) %>
+    <div class="field">
+      <label for="category">category</label>
+      <select id="category" name="category" class="form-select">
+        <option value="">Choose</option>
+        <% categories.forEach(c => { %><option <%= values.category === c ? 'selected' : '' %>><%= c %></option><% }) %>
+      </select>
+    </div>
+    <button class="buy-btn">Save</button>
+  </form>
+</main>
+<%- include('../partials/footer', { scripts: ['cart'] }) %>

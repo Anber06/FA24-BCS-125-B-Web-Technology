@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+  <main class="container">
+    <div class="row g-4">
+
+      <!-- Product picture -->
+      <div class="col-12 col-md-6">
+        <img class="product-photo" src="<%= product.image || '/images/logo.png' %>" alt="<%= product.name %>">
+      </div>
+
+      <!-- Product details -->
+      <div class="col-12 col-md-6 details">
+        <h1><%= product.name %></h1>
+        <p class="price">Rs.<%= product.price.toFixed(2) %></p>
+        <p>Category: <%= product.category %></p>
+        <p><strong><%= product.stock > 0 ? "In stock" : "Out of stock" %></strong></p>
+        <p class="note">Shipping calculated at checkout.</p>
+        <p id="description"><%= product.description %></p>
+
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" min="1" max="10" value="1">
+
+        <button class="buy-btn" data-id="<%= product.id %>" <%= product.stock === 0 ? "disabled" : "" %>>Add to cart</button>
+      </div>
+    </div>
+
+    <!-- More information -->
+    <div class="row g-4 info">
+      <div class="col-12 col-md-6">
+        <h2>How To Use</h2>
+        <p><%= product.howToUse %></p>
+      </div>
+      <div class="col-12 col-md-6">
+        <h2>Key Ingredients</h2>
+        <p><%= product.ingredients %></p>
+      </div>
+    </div>
+  </main>
+<%- include('partials/footer', { scripts: ["cart", "product"] }) %>

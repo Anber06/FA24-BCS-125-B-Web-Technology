@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+  <main class="container page">
+    <h2>Register</h2>
+    <form id="auth-form" class="checkout-form" data-type="register">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required minlength="6">
+      </div>
+      <button type="submit" class="buy-btn">Register</button>
+      <p id="message" class="error-message"></p>
+      <p>Have an account? <a class="shop-link" href="/login">Log in</a></p>
+    </form>
+  </main>
+<%- include('partials/footer', { scripts: ["cart", "auth"] }) %>
