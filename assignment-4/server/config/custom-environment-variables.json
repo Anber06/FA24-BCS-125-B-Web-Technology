@@ -1,8 +1,0 @@
-{
-  "port": {
-    "__name": "NEUTRAGLOW_PORT",
-    "__format": "json"
-  },
-  "mongoURI": "NEUTRAGLOW_MONGO_URI",
-  "sessionSecret": "NEUTRAGLOW_SESSION_SECRET"
-}
